@@ -18,6 +18,7 @@ theme toggle, and full UI translation in **pt-BR, en, es, fr**.
 - **Prisma** ORM — **SQLite** locally, swap to **Postgres** for production
 - **Custom JWT auth** (jose + httpOnly cookie, bcrypt password hashing)
 - **Web Speech API** for TTS, behind a swappable engine interface
+- **EB Garamond** (display) + **Poppins** (body); interactive coverflow library
 - Client-side parsing (`jszip` for EPUB, `pdfjs-dist` for PDF) — raw files
   never touch the server
 
@@ -140,10 +141,13 @@ it from [`src/lib/tts/index.ts`](src/lib/tts/index.ts) — no UI changes needed.
 
 ### Fonts
 
-**Poppins** (body) is self-hosted via `next/font`. **Orkney** (display/logo)
-loads from `public/fonts` via `@font-face`; add the files per
-[`public/fonts/README.md`](public/fonts/README.md). Until then it falls back
-gracefully to Poppins.
+Both self-hosted via `next/font` (no manual files needed):
+
+- **EB Garamond** — display / headings / logo wordmark (`--font-garamond`)
+- **Poppins** — body / UI (`--font-poppins`)
+
+The brand mark is `src/assets/logo-transp.png` (the green-and-gold emblem),
+rendered by the `Logo` component.
 
 ---
 

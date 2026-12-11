@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { EB_Garamond, Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -14,6 +14,15 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
+  display: "swap",
+});
+
+// Display / editorial serif for headings and the logo wordmark.
+const garamond = EB_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-garamond",
   display: "swap",
 });
 
@@ -72,7 +81,11 @@ export default async function LocaleLayout({
   const user = await getCurrentUser();
 
   return (
-    <html lang={locale} className={poppins.variable} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={`${poppins.variable} ${garamond.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <ThemeScript />
       </head>

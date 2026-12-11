@@ -1,6 +1,6 @@
 // Applies the persisted theme before first paint to avoid a flash.
 // Dark is the default when nothing is stored.
 export function ThemeScript() {
-  const code = `(function(){try{var t=localStorage.getItem('loqui-theme');if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.add('dark')}}catch(e){document.documentElement.classList.add('dark')}})();`;
+  const code = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('loqui-theme');if(t==='light'){d.classList.remove('dark')}else{d.classList.add('dark')}}catch(e){d.classList.add('dark')}})();`;
   return <script dangerouslySetInnerHTML={{ __html: code }} />;
 }

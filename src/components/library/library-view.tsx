@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, LinkButton } from "@/components/ui/button";
 import { UploadBook } from "@/components/upload/upload-book";
-import { BookCard } from "./book-card";
+import { BookCarousel } from "./book-carousel";
 import type { BookRecord } from "@/lib/types";
 
 export function LibraryView({
@@ -31,7 +31,15 @@ export function LibraryView({
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <section className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-24 -z-10 h-[420px]"
+        style={{
+          background:
+            "radial-gradient(50% 60% at 50% 40%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%)",
+        }}
+      />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1
@@ -77,16 +85,13 @@ export function LibraryView({
           )}
         </div>
       ) : (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {books.map((book) => (
-            <BookCard
-              key={book.id}
-              book={book}
-              onDeleted={(id) =>
-                setBooks((prev) => prev.filter((b) => b.id !== id))
-              }
-            />
-          ))}
+        <div className="mt-6">
+          <BookCarousel
+            books={books}
+            onDeleted={(id) =>
+              setBooks((prev) => prev.filter((b) => b.id !== id))
+            }
+          />
         </div>
       )}
 

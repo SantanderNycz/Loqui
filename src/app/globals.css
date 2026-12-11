@@ -5,33 +5,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* -------------------------------------------------------------------------
-   Fonts
-   - Orkney (display / logo): loaded locally via @font-face. Drop the files in
-     /public/fonts (see /public/fonts/README.md). If absent, the stack falls
-     back gracefully to Poppins + a geometric system sans.
-   - Poppins (body): self-hosted by next/font (see layout.tsx → --font-poppins).
+   Fonts (both self-hosted by next/font — see layout.tsx)
+   - EB Garamond (display / logo / headings): --font-garamond
+   - Poppins (body / UI): --font-poppins
    ------------------------------------------------------------------------- */
-@font-face {
-  font-family: "Orkney";
-  src: url("/fonts/Orkney-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Orkney";
-  src: url("/fonts/Orkney-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Orkney";
-  src: url("/fonts/Orkney-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 :root {
   /* Bright mode (light) */
@@ -81,8 +58,8 @@
   --color-gold-soft: var(--gold-soft);
   --color-ring: var(--ring);
 
-  --font-display: "Orkney", var(--font-poppins), ui-sans-serif, system-ui,
-    sans-serif;
+  --font-display: var(--font-garamond), "Iowan Old Style", Georgia, Cambria,
+    "Times New Roman", serif;
   --font-body: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   --radius-xl: 1.25rem;
@@ -142,6 +119,35 @@ html:not(.dark) {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Gentle float for decorative hero covers (disabled under reduced-motion). */
+@keyframes loqui-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(var(--rot, 0deg));
+  }
+}
+.float-slow {
+  animation: loqui-float 6s ease-in-out infinite;
+}
+
+/* Scroll-reveal (progressive enhancement: hidden only when JS is present, so
+   content stays visible without JS and for crawlers). */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 /* Current sentence highlight in the reader */
