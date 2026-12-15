@@ -1,17 +1,20 @@
-// Loqui database schema.
+// Loqui database schema — Prisma Postgres (Vercel Marketplace).
 //
-// Local dev uses SQLite (zero-config, file-based). For production on Vercel,
-// switch `provider` to "postgresql" and point DATABASE_URL at a Marketplace
-// Postgres database (see README). The `chapters` field is stored as a JSON
-// string so the schema stays portable across both providers.
+// Provision with `vercel install prisma` (see README). The integration sets:
+//   - DATABASE_URL         direct connection (db.prisma.io)      → migrations / CLI
+//   - DATABASE_URL_POOLED  pooled connection (pooled.db.prisma.io) → app runtime
+// Serverless functions use the pooled URL to avoid exhausting direct connections;
+// `prisma migrate` / `db push` use the direct URL via `directUrl`.
+// The `chapters` field is stored as a JSON string (maps to Postgres `text`).
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL_POOLED")
+  directUrl = env("DATABASE_URL")
 }
 
 model User {

@@ -1,3 +1,5 @@
+// Next 16 Proxy convention (formerly `middleware`). next-intl's package export
+// is still named `next-intl/middleware`; only the file convention was renamed.
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 

@@ -62,29 +62,47 @@ TXT/EPUB/PDF to start listening.
 
 ## Environment variables
 
-| Variable              | Required | Description                                             |
-| --------------------- | -------- | ------------------------------------------------------- |
-| `DATABASE_URL`        | ✅       | SQLite (`file:./dev.db`) locally, Postgres in prod      |
-| `AUTH_SECRET`         | ✅       | Secret used to sign session JWTs (≥ 16 chars)           |
-| `NEXT_PUBLIC_SITE_URL`| ⬜       | Canonical site URL for metadata/sitemap/robots          |
-| `STRIPE_*` (optional) | ⬜       | Only when you wire a real payment provider (see below)  |
+| Variable              | Required | Description                                                   |
+| --------------------- | -------- | ------------------------------------------------------------- |
+| `DATABASE_URL`        | ✅       | Prisma Postgres **direct** URL (migrations / CLI)            |
+| `DATABASE_URL_POOLED` | ✅       | Prisma Postgres **pooled** URL (app runtime)                 |
+| `AUTH_SECRET`         | ✅       | Secret used to sign session JWTs (≥ 16 chars)                |
+| `NEXT_PUBLIC_SITE_URL`| ⬜       | Canonical site URL for metadata/sitemap/robots               |
+| `STRIPE_*` (optional) | ⬜       | Only when you wire a real payment provider (see below)       |
 
-Never commit real secrets. In production, set these in the Vercel dashboard or
-with `vercel env`.
+`DATABASE_URL` and `DATABASE_URL_POOLED` are set automatically by the Prisma
+Postgres integration. Never commit real secrets.
 
 ---
 
-## Deploying to Vercel
+## Database: Prisma Postgres (Vercel Marketplace)
 
-1. Push this repo to GitHub and import it in Vercel.
-2. **Switch the database to Postgres** (SQLite is local-only):
-   - In `prisma/schema.prisma`, set `datasource db { provider = "postgresql" }`.
-   - Add a Postgres database from the **Vercel Marketplace** and set its
-     connection string as `DATABASE_URL`.
-3. Set `AUTH_SECRET` (and `NEXT_PUBLIC_SITE_URL`) in the project's env vars.
-4. The build runs `prisma generate` automatically. Run `prisma db push`
-   (or a migration) against the production database once.
-5. Deploy. Security headers (CSP, HSTS, etc.) are applied via `next.config.ts`.
+The app uses **Prisma Postgres** — persistent across serverless invocations
+(unlike SQLite, whose file is ephemeral on Vercel). The Prisma schema reads the
+**pooled** URL at runtime and the **direct** URL for migrations.
+
+### Provision (one-time)
+
+```bash
+npm i -g vercel@latest          # if your CLI is old
+vercel login
+vercel link                     # link this folder to your Vercel project
+vercel install prisma           # provisions Prisma Postgres + sets DATABASE_URL(_POOLED)
+vercel env add AUTH_SECRET production   # paste: openssl rand -base64 32
+vercel env add AUTH_SECRET preview
+vercel env add AUTH_SECRET development
+vercel env pull .env            # writes the DB URLs + AUTH_SECRET locally
+```
+
+### Create the tables & deploy
+
+```bash
+npx prisma db push              # creates tables on the Prisma Postgres database
+vercel deploy --prod            # or push to your Git branch to trigger a deploy
+```
+
+Local `npm run dev` now connects to the same Prisma Postgres database.
+Security headers (CSP, HSTS, etc.) are applied via `next.config.ts`.
 
 ---
 
